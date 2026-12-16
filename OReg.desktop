@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OReg
+GenericName=Persistence Forensic Tool
+Comment=Read-only Linux persistence auditor — cron, systemd, init.d, SSH, SUID/SGID, sudoers, LD_PRELOAD, capabilities, writable PATH; JSON/CSV/TXT/HTML reports
+Exec=x-terminal-emulator -e bash -c "sudo OReg; echo; read -n1 -r -p 'Press any key to close...'"
+Icon=/usr/share/icons/Owl.png
+Terminal=false
+Categories=Security;System;
+Keywords=OReg;owlsec;forensics;persistence;cron;systemd;suid;sudoers;dfir;
+StartupNotify=true

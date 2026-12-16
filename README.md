@@ -1,91 +1,94 @@
-# 🦉 OReg
+<h1 align="center">🦉 OReg</h1>
+
+<p align="center"><b>Persistence Forensic Tool</b><br/>
+cron · systemd · init.d · rc.local · SSH · profiles · kmods · SUID/SGID · at · autostart · LD_PRELOAD · sudoers · caps · PATH</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-OForensics-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Source_by_2027-red?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-2.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OForensics-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Python-3.8%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OReg** — Persistence Forensic Tool
+<p align="center">
+  <a href="https://github.com/owlsecx/OReg/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
-
----
+> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** OReg is read-only — it inspects the
+> system and writes reports, never modifying persistence mechanisms. Requires root
+> to read all sources. Audit only systems you own or are authorised to assess.
 
 ## 📌 Overview
 
-OReg is a Linux persistence forensic tool. It audits common persistence mechanisms — cron, systemd, init.d, rc.local, SSH, shell profiles, kernel modules, SUID/SGID, at jobs, XDG autostart, LD_PRELOAD, passwd, sudoers, capabilities and writable PATH entries — and reports findings. It is intended for authorised security testing and typically requires root.
+> 🔓 Fully open source (GNU GPL-3.0) · standard library only — no dependencies.
 
----
+OReg is a read-only **Linux persistence forensic** tool. It hunts the footholds
+attackers plant for persistence and privilege escalation across **cron** (system
+& user), **systemd** services and **timers**, **init.d**, **rc.local**, **SSH**
+keys and **shell profiles**, **kernel modules**, **SUID/SGID** binaries, **at**
+jobs, **XDG autostart**, **LD_PRELOAD / LD_LIBRARY_PATH**, **/etc/passwd &
+shadow** anomalies, **sudoers**, **file capabilities** and **writable PATH**
+entries. Each module flags suspicious indicators (world-writable paths, shells in
+`/tmp` or `/dev/shm`, `curl|bash` one-liners, UID 0 extras, …), and results are
+written as **TXT / JSON / CSV** (and optional **HTML**) reports. A **baseline**
+capture/compare mode highlights drift between runs.
+
+## 💭 Why I built this
+
+After an incident the first question is "how is it staying resident?" — and the
+answer could be any of a dozen mechanisms scattered across the filesystem. Running
+`crontab`, `systemctl`, `find -perm`, `getcap` and a pile of greps by hand is slow
+and easy to do incompletely under pressure. I wanted one read-only tool that sweeps
+every common persistence and privesc vector, flags the suspicious entries, hashes
+what it finds, and writes a report I can diff against a known-good baseline.
 
 ## ✨ Features
 
-- Audits cron, systemd, init.d and rc.local persistence
-- Reviews SSH, shell profiles, XDG autostart and LD_PRELOAD
-- Inspects kernel modules, SUID/SGID binaries, capabilities and writable PATH entries
-- Checks passwd, sudoers and at jobs
-- Saves TXT/JSON/CSV reports and an optional HTML report
-- Baseline capture and syslog forwarding for monitoring
+- **14 persistence vectors** — cron, systemd services & timers, init.d, rc.local, SSH/profiles, kmods, SUID/SGID, at, XDG autostart, LD_PRELOAD, passwd/shadow, sudoers, capabilities, writable PATH
+- **Suspicious-indicator** flagging (tmp/shm shells, `curl|bash`, UID 0 extras, world-writable, …)
+- **TXT / JSON / CSV** reports, optional **HTML**; per-module or `--full`
+- **Baseline** capture and compare for drift detection
+- File **hashing** for chain of custody; syslog + file logging
+- Interactive menu TUI and a non-interactive CLI
 
----
+## 📥 Install
 
-## ⚙️ Requirements
-
-- **Linux**
-- **No Python installation needed** — runs as a standalone executable
-
----
+```bash
+git clone https://github.com/owlsecx/OReg.git
+cd OReg
+pip install .        # stdlib only, no dependencies
+# or: sudo python3 -m oreg
+```
 
 ## 🚀 Usage
 
 ```bash
-./OReg --full
-./OReg --audit cron
-./OReg --full --save-baseline --html
-./OReg --help
+sudo OReg                       # interactive menu
+sudo OReg --full                # run every module + TXT/JSON/CSV report
+sudo OReg --full --html         # also write an HTML report
+sudo OReg --audit cron          # a single module
+sudo OReg --full --save-baseline        # capture a baseline
+sudo OReg --full --output /cases/host01 # choose the report directory
 ```
 
----
+## 🗂️ Project layout
+
+A Python package (`oreg/`): `colours`, `logging_setup`, `indicators`, `utility`,
+`banner_help`, `audits_scheduling_startup` (cron / systemd / shell+ssh / init.d /
+rc.local / kmods), `audits_binaries_identity` (suid / at / xdg / ld_preload /
+passwd / sudoers / caps / path), `report_writer`, `v2_features` (timers / baseline
+/ HTML), `registry` (module map + menu items), `menu`, `cli_args` and
+`entry_point`.
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
-
-🔗 [owlsec.org](https://owlsec.org)
-
----
+275+ original security and privacy tools — [owlsec.org](https://owlsec.org).
 
 ## ©️ License
 
-© 2026 Owlsec LLC. All rights reserved — source will be published by 1 January 2027.
-
-*Tools are distributed as pre-built executables until their source is published, by 1 January 2027 at the latest.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is a pre-built executable until its source is published. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, bundled CPython version, and every bundled library with its exact
-  version and license. Feed it to Grype, Trivy or Dependency-Track to audit
-  our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-**No telemetry, no analytics, no licence check-in.** This tool does not phone
-home. Verify that claim yourself:
-
-```bash
-sudo strace -f -e trace=network ./OReg --help   # watch every network call
-firejail --net=none ./OReg --help               # deny the network entirely
-```
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+© 2026 Khaled.s.Haddad / Owlsec LLC — [GNU GPL-3.0](LICENSE).
