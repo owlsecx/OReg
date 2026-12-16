@@ -19,9 +19,7 @@ cron · systemd · init.d · rc.local · SSH · profiles · kmods · SUID/SGID �
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** OReg is read-only — it inspects the
-> system and writes reports, never modifying persistence mechanisms. Requires root
-> to read all sources. Audit only systems you own or are authorised to assess.
+> ⚠️ **AUTHORISED USE ONLY** — OReg is read-only — it inspects the system and writes reports, never modifying persistence mechanisms. Requires root to read all sources. Audit only systems you own or are authorised to assess. Unauthorised use is illegal.
 
 ## 📌 Overview
 
@@ -55,6 +53,13 @@ what it finds, and writes a report I can diff against a known-good baseline.
 - **Baseline** capture and compare for drift detection
 - File **hashing** for chain of custody; syslog + file logging
 - Interactive menu TUI and a non-interactive CLI
+
+## ⚙️ Requirements
+
+- **Linux**
+- Prebuilt binary: nothing else needed
+- From source: Python 3.8+, standard library only
+- System tools: `getcap` from libcap2-bin (optional, for file-capability checks)
 
 ## 📥 Install
 
