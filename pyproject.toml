@@ -8,7 +8,7 @@ version = "1.0"
 description = "Persistence Forensic Tool — read-only audit of Linux persistence and privilege-escalation footholds: cron, systemd services & timers, init.d, rc.local, SSH keys & shell profiles, kernel modules, SUID/SGID, at jobs, XDG autostart, LD_PRELOAD, passwd/shadow anomalies, sudoers, file capabilities and writable PATH entries, with JSON/CSV/TXT/HTML reports and baseline drift detection"
 readme = "README.md"
 requires-python = ">=3.8"
-license = { text = "GPL-3.0" }
+license = { text = "GPL-3.0-only" }
 authors = [{ name = "khaled.s.haddad" }]
 keywords = ["forensics", "persistence", "dfir", "cron", "systemd", "suid", "sudoers", "ld-preload", "owlsec"]
 classifiers = [
