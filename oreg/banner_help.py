@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-import sys
-
 from .colours import C, SEP, color
 from .utility import clear, pause
 
@@ -20,7 +18,7 @@ def banner() -> None:
  ╚██████╔╝██║  ██║███████╗╚██████╔╝
   ╚═════╝ ╚═╝  ╚═╝╚══════╝ ╚═════╝""", C.CYAN))
     print(color("  OReg", C.MAGENTA) +
-          color("  —  Persistence Forensic Tool  v1.0", C.WHITE))
+          color("  —  Persistence Forensic Tool  v2.0.0", C.WHITE))
     print(color("  khaled.s.haddad", C.CYAN) +
           color("  ·  owlsec.org", C.CYAN))
     print(SEP)
@@ -43,11 +41,7 @@ def forensic_warning() -> None:
         "  Audit log:         oreg_forensic.log",
         C.YELLOW))
     print(color("═" * 66, C.RED))
-    try:
-        input(color("  [»] Press Enter to authorize scan… ", C.WHITE))
-    except (EOFError, KeyboardInterrupt):
-        print()
-        sys.exit(0)
+    input(color("  [»] Press Enter to authorize scan… ", C.WHITE))
 
 # ═══════════════════════════════════════════════════════════════
 #  HELP
@@ -57,7 +51,7 @@ def show_help() -> None:
     banner()
     print(color("""
   ╔══════════════════════════════════════════════════════════════╗
-  ║                    OReg v1.0 — HELP                          ║
+  ║                    OReg v2.0.0 — HELP                        ║
   ╠══════════════════════════════════════════════════════════════╣
   ║                                                              ║
   ║  ┌─ OVERVIEW                                                 ║
@@ -66,29 +60,39 @@ def show_help() -> None:
   ║                                                              ║
   ║  ┌─ WHAT IT CHECKS                                           ║
   ║  │   1  System & user cron jobs                              ║
-  ║  │   2  Enabled systemd services + unit file scan            ║
+  ║  │   2  Systemd services, drop-ins and units of users        ║
   ║  │   3  Shell profile files + SSH authorized_keys            ║
   ║  │   4  /etc/init.d legacy scripts                           ║
   ║  │   5  /etc/rc.local boot script                            ║
   ║  │   6  Loaded kernel modules + auto-load configs            ║
-  ║  │   7  SUID/SGID binaries (unknown vs known list)           ║
+  ║  │   7  SUID/SGID programs on all local disks                ║
   ║  │   8  At jobs (/var/spool/at)                              ║
   ║  │   9  XDG autostart entries                                ║
-  ║  │  10  LD_PRELOAD / LD_LIBRARY_PATH overrides               ║
+  ║  │  10  ld.so.preload, library paths, LD_PRELOAD in use      ║
   ║  │  11  /etc/passwd & /etc/shadow anomalies                  ║
   ║  │  12  Sudoers & NOPASSWD rules                             ║
   ║  │  13  File capabilities (getcap -r /)                      ║
   ║  │  14  Writable entries in system PATH                      ║
-  ║  │  15  Full snapshot — all checks + TXT/JSON/CSV report     ║
+  ║  │  15  Full snapshot — all checks + TXT/JSON/CSV/HTML       ║
+  ║  │  16  Systemd timers and what they start                   ║
+  ║  │  17  Save baseline: hash and rights of every item         ║
+  ║  │  18  Compare baseline: added, removed, changed            ║
+  ║                                                              ║
+  ║  ┌─ RESULTS                                                  ║
+  ║  │  SUSPICIOUS  looks like a foothold                        ║
+  ║  │  NOTE        worth knowing, not counted                   ║
+  ║  │  Files exactly as their Debian package delivered them     ║
+  ║  │  are not suspicious. Known findings: --accept FILE.       ║
   ║                                                              ║
   ║  ┌─ CLI USAGE                                                ║
-  ║  │  sudo python3 OReg.py                   — interactive     ║
-  ║  │  sudo python3 OReg.py --audit cron      — single module  ║
-  ║  │  sudo python3 OReg.py --full            — full snapshot   ║
-  ║  │  sudo python3 OReg.py --output /tmp     — report dir     ║
-  ║  │  sudo python3 OReg.py --syslog          — syslog output  ║
-  ║  │  sudo python3 OReg.py --verbose         — debug output   ║
-  ║  │  sudo python3 OReg.py --no-warn         — skip warning   ║
+  ║  │  sudo OReg                   interactive                  ║
+  ║  │  sudo OReg --audit cron      single module                ║
+  ║  │  sudo OReg --full            all modules                  ║
+  ║  │  sudo OReg --full --compare-baseline                      ║
+  ║  │  --output DIR  --html  --accept FILE  --save-baseline     ║
+  ║  │  --log-file FILE  --syslog  --verbose  --no-warn          ║
+  ║  │  Exit code: 0 nothing suspicious, 3 suspicious or         ║
+  ║  │  changed, 1 error, 2 wrong option                         ║
   ║                                                              ║
   ║  ┌─ OUTPUT                                                   ║
   ║  │  Reports saved to:  oreg_reports/                         ║

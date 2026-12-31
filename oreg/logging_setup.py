@@ -35,8 +35,8 @@ def _setup_logging(log_file: str = "oreg_forensic.log",
             sh = logging.handlers.SysLogHandler(address="/dev/log")
             sh.setFormatter(logging.Formatter("OReg[%(process)d]: %(levelname)s %(message)s"))
             handlers.append(sh)
-        except Exception:
-            pass
+        except OSError as e:
+            print(color(f"  [!] Cannot reach syslog: {e}", C.ORANGE))
 
     # Stderr handler in verbose mode
     if verbose:
