@@ -19,7 +19,7 @@ cron · systemd · init.d · rc.local · SSH · profiles · kmods · SUID/SGID �
 
 ---
 
-> ⚠️ **AUTHORISED SECURITY TESTING USE ONLY.** OReg is read-only — it inspects the
+> ⚠️ **AUTHORISED USE ONLY** OReg is read-only — it inspects the
 > system and writes reports, never modifying persistence mechanisms. Requires root
 > to read all sources. Audit only systems you own or are authorised to assess.
 
